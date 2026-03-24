@@ -2,6 +2,7 @@ import express from "express";
 import dotenv from "dotenv";
 
 import authRoutes from "./routes/auth.routes.js";
+import MessageRoutes from "./routes/message.routes.js";
 import connectToMongoDB from "./db/connectToMongoDB.js";
 
 dotenv.config();
@@ -16,6 +17,7 @@ app.use(express.json());
 // });
 
 app.use("/api/auth", authRoutes);
+app.use("/api/messages", MessageRoutes);
 
 app.listen(PORT, () => {
   connectToMongoDB();
