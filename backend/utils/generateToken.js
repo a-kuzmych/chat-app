@@ -12,4 +12,4 @@ export const generateTokenAndSetCookie = (userId, res) => {
   });
 };
 
-export default generateToken;
+export default generateTokenAndSetCookie;
