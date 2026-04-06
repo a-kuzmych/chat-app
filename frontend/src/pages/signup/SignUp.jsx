@@ -1,4 +1,5 @@
 import React from "react";
+import GenderCheckbox from "./GenderCheckbox";
 
 const SignUp = () => {
   return (
@@ -54,13 +55,18 @@ const SignUp = () => {
               className="w-full input input-bordered h-10"
             />
           </div>
+          <GenderCheckbox />
 
-          <a className="text-sm hover:underline hover:text-blue-600 mt-4 inline-block" href="#">
+          <a
+            className="text-sm hover:underline hover:text-blue-600 mt-2 inline-block"
+            href="#"
+          >
             Already have an account?
           </a>
-
-          <div> 
-            <button className="btn btn-block btn-sm mt-2 border border-slate-700">Sign Up</button>
+          <div>
+            <button className="btn btn-block btn-sm mt-2 border border-slate-700">
+              Sign Up
+            </button>
           </div>
         </form>
       </div>
