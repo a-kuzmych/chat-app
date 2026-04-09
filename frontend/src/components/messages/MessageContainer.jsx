@@ -1,19 +1,26 @@
-import Messages from "./Messages"
+import Messages from "./Messages";
+import MessageInput from "./MessageInput";
+import NoChatSelected from "./NoChatSelected";
 
 const MessageContainer = () => {
+  let NoChatSelected = false;
   return (
     <div className="md:min-w-[450px] flex flex-col">
-      <>
-        <div className="bg-slate-500 px-4 py-2 mb-2">
-          <span className="label-text">To</span>{" "}
-          <span className="font-bold text-gray-900">Anna K</span>
-        </div>
+      {NoChatSelected ? (
+        <NoChatSelected />
+      ) : (
+        <>
+          <div className="bg-slate-500 px-4 py-2 mb-2">
+            <span className="label-text">To</span>{" "}
+            <span className="font-bold text-gray-900">Anna K</span>
+          </div>
 
-        <Messages />
-        {/* MessageInput */}
-      </>
+          <Messages />
+          <MessageInput />
+        </>
+      )}
     </div>
-  )
-}
+  );
+};
 
-export default MessageContainer
+export default MessageContainer;
