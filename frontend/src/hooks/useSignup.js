@@ -4,15 +4,15 @@ import { useAuthContext } from "../context/AuthContex";
 
 const useSignup = () => {
   const [loading, setLoading] = useState(false);
-  const { authUser, setAuthUser } = useAuthContext();
+  const { setAuthUser } = useAuthContext();
 
-  const signup = async (
+  const signup = async ({
     fullName,
     username,
     password,
     confirmPassword,
     gender,
-  ) => {
+  }) => {
     const success = handleInputErrors({
       fullName,
       username,
@@ -23,13 +23,10 @@ const useSignup = () => {
     if (!success) return;
 
     setLoading(true);
-
     try {
       const res = await fetch("/api/auth/signup", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           fullName,
           username,
@@ -52,9 +49,8 @@ const useSignup = () => {
     }
   };
 
-  return { signup, loading };
+  return { loading, signup };
 };
-
 export default useSignup;
 
 function handleInputErrors({
