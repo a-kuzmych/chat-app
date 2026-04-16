@@ -1,4 +1,5 @@
 import Conversation from "../models/conversation.model.js";
+import Message from "../models/message.model.js";
 
 export const sendMessage = async (req, res) => {
   try {
@@ -6,7 +7,7 @@ export const sendMessage = async (req, res) => {
     const { message } = req.body;
     const senderId = req.user._id;
 
-    await Conversation.findOne({
+    let conversation = await Conversation.findOne({
       participants: { $all: [senderId, receiverId] },
     });
 
@@ -23,7 +24,7 @@ export const sendMessage = async (req, res) => {
     });
 
     if (newMessage) {
-      await newMessage.push(newMessage._id);
+      conversation.messages.push(newMessage._id);
     }
 
     await Promise.all([conversation.save(), newMessage.save()]);
