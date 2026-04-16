@@ -29,7 +29,7 @@ export const sendMessage = async (req, res) => {
 
     await Promise.all([conversation.save(), newMessage.save()]);
 
-    res.status(201).json({ message: "Message sent successfully" });
+    res.status(201).json(newMessage);
   } catch (error) {
     console.error("Error sending message:", error.message);
     res.status(500).json({ error: "Internal server error" });
